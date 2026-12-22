@@ -90,3 +90,10 @@ body.gated{overflow:hidden}
 .copyright{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;line-height:1.7;color:var(--muted)}
 
 :root{--good-land:#5a9e4b}
+/* 分冊 */
+.voltab{display:flex;gap:6px;align-items:center;margin:10px 8px 0}.voltab>b{flex:none;font-size:13px;color:var(--muted)}.voltab .chtabs{margin:0;flex:1;gap:4px}
+.volh{margin:26px 0 10px;font-size:22px}.volh small{font-size:15px;color:var(--muted);font-weight:400}
+.volrow{display:flex;flex-wrap:wrap;gap:6px;width:100%}.chip.vol{font-weight:700}
+
+@media (max-width:640px){.lab .seg{flex-wrap:wrap}.lab .seg button{white-space:nowrap;flex:1 1 auto}}
+.voltab .chtabs>*{white-space:nowrap;padding-left:2px;padding-right:2px;min-width:0}
