@@ -1,6 +1,6 @@
 CH.sort((a,b)=>a.no-b.no);
 /* 分冊：每課可寫 vol（預設一上）和 label（畫面上的課次）。no 是紀錄用的編號：一上 1～6、一下 101 起、二上 201 起、二下 301 起。 */
-const VOLS=[['1a','一上','臺灣的環境'],['1b','一下','地理'],['2a','二上','中國與東北亞'],['2b','二下','地理']].filter(v=>CH.some(c=>(c.vol||'1a')===v[0]));
+const VOLS=[['1a','一上','臺灣的環境'],['1b','一下','臺灣的環境（下）'],['2a','二上','中國與東北亞'],['2b','二下','地理']].filter(v=>CH.some(c=>(c.vol||'1a')===v[0]));
 const volOf=c=>VOLS.find(v=>v[0]===(c.vol||'1a')), inVol=v=>CH.filter(c=>(c.vol||'1a')===v), lab=c=>c.label||String(c.no);
 const chName=c=>c.vol&&c.vol!=='1a'?`${volOf(c)[1]} ${lab(c)}`:`第 ${c.no} 章`;
 const LNO=c=>`<span class="lno l${(c.no-1)%100+1}">${volOf(c)[1]} ${lab(c)}</span>`;
