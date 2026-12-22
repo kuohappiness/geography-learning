@@ -88,3 +88,5 @@ body.gated{overflow:hidden}
 
 /* 版權聲明（每頁最下方） */
 .copyright{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;line-height:1.7;color:var(--muted)}
+
+:root{--good-land:#5a9e4b}
