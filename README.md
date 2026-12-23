@@ -9,6 +9,7 @@
 | `data/2aN.js` | 二上 6 課，格式相同，多了 `vol`（分冊）和 `label`（課次）。實驗在 `js/labs2a.js`，自繪圖在 `js/qpics2a.js` |
 | `data/2bN.js` | 二下 6 課，格式同二上，排在最後載入。實驗在 `js/labs2b.js`（要排在 `js/labs2a.js` 之後），自繪圖在 `js/qpics2b.js`，圖用 `tools/crop2b.py` 裁 |
 | `js/`、`css/` | 互動程式與樣式（`js/google.js` 是網站版的 Google 登入） |
+| `js/search.js` | 關鍵字搜尋，索引自動從各課資料產生，新增課程不用改 |
 | `img/` | 課本圖片 |
 | `tools/check.js` | 檢查題目資料：`node tools/check.js` |
 | `tools/build-site.py` | 產生網站版：`python3 tools/build-site.py <空資料夾>`，內容放在 `gh-pages` 分支 |
