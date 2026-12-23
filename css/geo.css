@@ -3,7 +3,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--on-accent:#0d1a26;--k1:#69b4ef;--k2:#c69ae6;--k3:#f2966a;--k4:#7fd19e;--land:#33452f;--sea:#1b3a52;--hot:#f08a60;--cold:#74b2f0;--rain:#6db3ee;--mud:#c4935c}}
 :root[data-theme=dark]{--on-accent:#0d1a26;--k1:#69b4ef;--k2:#c69ae6;--k3:#f2966a;--k4:#7fd19e;--land:#33452f;--sea:#1b3a52;--hot:#f08a60;--cold:#74b2f0;--rain:#6db3ee;--mud:#c4935c}
 .chtabs a.on,.steps span.on,.block h2 .num{color:var(--on-accent)}
-body{margin:0}.view{max-width:900px}.h1b{margin-top:40px}
+body{margin:0}.view{max-width:1080px}.h1b{margin-top:40px}
 .map .prog{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 24px}
 .four>div{border-radius:12px;padding:12px 14px;color:var(--on-accent)}.four b{font-family:var(--f-display);font-size:26px;display:block;line-height:1.2}.four span{font-size:14px;line-height:1.5;display:block}
@@ -39,7 +39,6 @@ body{margin:0}.view{max-width:900px}.h1b{margin-top:40px}
 .chainb{border:2px solid var(--k3);border-radius:14px;padding:14px 16px;margin:16px 0}
 .chainb>h3{margin:0 0 10px;font-size:19px;color:var(--k3)}
 .links{display:grid;gap:0}.link{border-radius:10px;background:var(--surface-2);padding:9px 14px;font-size:15px}.link b{color:var(--k3)}
-.link small{display:block;color:var(--muted);font-size:14px}
 .arrow{text-align:center;color:var(--k3);font-weight:700;line-height:1.5}
 .ask{border:1.5px dashed var(--k3);border-radius:10px;padding:10px 14px}.ask .cl2{margin-top:6px}
 /* 實驗室 */
@@ -106,3 +105,13 @@ body.gated{overflow:hidden}
 .shits b,.shits span.stx,.shits span.swh{display:block}.stx{font-size:14px;line-height:1.6;overflow-wrap:anywhere}.stx i{font-style:normal;color:var(--muted)}.swh{font-size:12px;color:var(--muted);margin-top:4px}
 #sres mark{background:var(--hl);color:inherit;border-radius:3px}
 .fig,.lab{scroll-margin-top:70px}.sfound{animation:sfound 2.4s ease-out}@keyframes sfound{0%,50%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 3px transparent}}
+
+/* 名詞卡：平常收起（js/app.js 的 sideOpen）。寬螢幕從右邊推開中間欄，窄螢幕從下面滑上來 */
+.side{display:none}.side-on .side{display:block;animation:sidein .22s ease-out}
+.app.side-on{grid-template-columns:250px minmax(0,1fr) 320px}
+#sideX{float:right;border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:6px 12px;min-height:36px;font-size:14px}
+@keyframes sidein{from{transform:translateX(40px);opacity:0}}
+@media (max-width:1180px){.app.side-on{grid-template-columns:220px minmax(0,1fr)}.side{position:fixed;z-index:50;top:0;right:0;bottom:0;width:320px;box-shadow:-8px 0 24px rgba(0,0,0,.22)}.side-on .main{padding-right:344px}}
+@media (max-width:999px){.side-on .main{padding-right:clamp(16px,3vw,40px)}.side{top:auto;left:0;width:auto;max-height:62vh;border-left:0;border-top:3px solid var(--accent);border-radius:16px 16px 0 0;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -8px 24px rgba(0,0,0,.22)}@keyframes sidein{from{transform:translateY(60px);opacity:0}}}
+@media (prefers-reduced-motion:reduce){.side-on .side{animation:none}}
+.checks ul{padding-left:0;list-style:none;margin:6px 0}.checks li::before{content:"☐ ";color:var(--accent)}
