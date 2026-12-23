@@ -54,27 +54,28 @@ function renderCrumb(){
 }
 
 /* ======================= RENDER: side term panel ======================= */
-function showTerm(w){
+function showTerm(w,at){
   const g=G[w]; if(!g) return;
   document.querySelectorAll('.term').forEach(e=>e.classList.toggle('cur',e.dataset.t===w));
-  $('#side').innerHTML=`<div class="lbl">專有名詞</div><h3>${w}</h3><div class="def">${g.def}</div><div class="ex">${g.ex}</div>
+  $('#side').innerHTML=`<button id="sideX" aria-label="關閉名詞卡">✕ 關閉</button><div class="lbl">專有名詞</div><h3>${w}</h3><div class="def">${g.def}</div><div class="ex">${g.ex}</div>
    <div class="vs"><h4>容易搞混</h4>${g.vs.map(([n,t])=>`<div class="item">${G[n]?`<b data-t="${n}" tabindex="0">${n}</b>`:`<strong>${n}</strong>`}：${t}</div>`).join('')}</div>
-   <div class="where">課本位置：${SUBNAME[g.at]}　<a href="#read-${g.at}">去讀這段</a></div>`+sideChecks();
+   <div class="where">課本位置：${SUBNAME[g.at]}　<a href="#read-${g.at}">去讀這段</a></div>`;
+  $('#side').scrollTop=0; sideOpen(true,at);
 }
-function sideChecks(){
-  const s = route.view==='read'? MAP.find(x=>x.id===route.arg) : null;
-  if(!s) return '';
-  return `<div class="checks"><div class="lbl">這一節的學習 check</div><ul>${s.checks.map(c=>`<li>${c}</li>`).join('')}</ul></div>`;
+/* 名詞卡平常收起，點名詞才滑出。開關時中間欄會變寬變窄，用 at（剛才點的字）把畫面留在原位 */
+function sideOpen(on,at){
+  const app=$('.app'); if(app.classList.contains('side-on')===on) return;
+  const y=at&&at.isConnected?at.getBoundingClientRect().top:null;
+  app.classList.toggle('side-on',on); $('#side').inert=!on;
+  if(y!=null) scrollTop(scrollTop()+at.getBoundingClientRect().top-y);
+  // 手機的名詞卡從下面滑上來，別蓋住剛才點的字
+  if(on&&y!=null&&innerWidth<1000){ const cover=at.getBoundingClientRect().bottom+24-(innerHeight-$('#side').offsetHeight); if(cover>0) scrollTop(scrollTop()+cover); }
 }
-function sideDefault(){
-  const hints = {search:'點搜尋結果會直接跳到那一段課文、那張圖或那一題。看完按瀏覽器的「上一頁」，會回到剛才的結果。',home:'先看這一章要回答的問題；左邊的課文地圖會一直告訴你現在在哪裡。',read:'點課文中有底線的<span class="term" style="cursor:default">專有名詞</span>，這裡會出現定義和「容易跟誰搞混」。',
-    figs:'讀圖四步：<b>看</b>（找到重點位置）→ <b>比</b>（哪裡不一樣）→ <b>因</b>（為什麼）→ <b>用</b>（代表什麼）。題目要你「在圖上找」時，直接點圖。',life:'先用自己的經驗猜，再看課本概念怎麼解釋。標「課外補充」的例子不在課本裡。',tool:'自己動手改條件，看結果怎麼變。先猜，再操作，最後看說明。',chome:'這一章要回答的問題列在中間，點一題就跳到對應的課文。',practice:'先點題目的紅框字，選項才會出現。文章裡的顏色是幫你標好的線索；同一個概念答對越多次，提示會越少。答錯會出現提示和二選一線索題。',
-    cards:'每張卡片最後有快問快答，答錯會記到「我的弱點」。',weak:'錯越多次的概念排在越上面，點「重練」回到對應的課文或比較卡。',
-    bank:'每一課的題目數、做過幾題、錯過幾題都在表格裡。顏色越綠代表做得越多。',wrong:'答錯過的題目都會留在這裡，就算之後答對了也不會刪掉，兩年後總複習可以再拿出來練。',mix:'選幾課、選題目來源，app 會把題目打散混在一起出，像會考一樣不知道下一題考哪一課。',mixdone:'錯的題目已經記到錯題本，隔天會出現在「今天要複習」。',exam:'模擬段考沒有顏色提示和線索題，和真正的段考一樣。可以用上方的題號格子跳題，交卷後才看答案和錯因分析。'};
-  $('#side').innerHTML=`<div class="lbl">名詞卡</div><p class="placeholder">${hints[route.view]||''}</p>`+sideChecks();
-}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-t]'); if(t) showTerm(t.dataset.t);});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'){const t=e.target.closest('[data-t]'); if(t) showTerm(t.dataset.t);}});
+function sideClose(){ const at=$('#view .term.cur'); sideOpen(false,at); if(at&&$('#side').contains(document.activeElement)) at.focus({preventScroll:true}); document.querySelectorAll('.term.cur').forEach(e=>e.classList.remove('cur')); }
+$('#side').addEventListener('click',e=>{ if(e.target.closest('#sideX')) sideClose(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') sideClose(); });
+document.addEventListener('click',e=>{const t=e.target.closest('[data-t]'); if(t) showTerm(t.dataset.t,t);});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const t=e.target.closest('[data-t]'); if(t) showTerm(t.dataset.t,t);}});
 
 /* ======================= quiz widget ======================= */
 function quizHTML(qz,id){
@@ -127,8 +128,9 @@ function vSorters(){
 }
 function vRead(id){
   const R=READ[id]; const s=MAP.find(x=>x.id===id);
-  let h=`<h1>${s.title}</h1><ul class="lede">${R.lede}</ul>`+COLORKEY;
+  let h=`<h1>${s.title}</h1><ul class="lede">${R.lede}</ul><p class="small muted">點有底線的<b>名詞</b>，會滑出名詞卡：定義、例子和容易搞混的詞。</p>`+COLORKEY;
   R.blocks.forEach(b=>{h+=`<section class="block" id="${b.id}" data-sub="${b.id}"><h2><span class="num">${b.n}</span>${b.t}</h2>${b.html}${(b.figs||[]).map(f=>figBox(f)).join('')}${b.lab?labBox(b.lab):''}${b.chain?chainBox(b.chain,b.id):''}${quizHTML(b.quiz,b.id)}</section>`;});
+  h+=`<div class="block checks"><h2>這一節的學習 check</h2><ul>${s.checks.map(c=>`<li>${c}</li>`).join('')}</ul></div>`;
   const idx=MAP.findIndex(x=>x.id===id); const nx=MAP[idx+1];
   h+= nx?`<a class="next" style="display:inline-block;text-decoration:none" href="#read-${nx.id}">下一節：${nx.title}</a>`:`<a class="next" style="display:inline-block;text-decoration:none" href="#figs">讀完了，去「讀圖教練」</a>`;
   $('#view').innerHTML=h; mountFigs(); mountLabs(); R.blocks.forEach(b=>b.chain&&bindChain(b.chain,b.id));
@@ -542,7 +544,7 @@ function vExamResult(){
 /* ======================= ROUTER ======================= */
 function go(){
   const h=(location.hash||'#home').slice(1);
-  let m; curSub=null; if(window._io) window._io.disconnect();
+  let m; curSub=null; sideClose(); if(window._io) window._io.disconnect();
   if((m=h.match(/^read-(s\w+)(?:-(\d))?$/))&&CH.some(c=>c.read[m[1]])){ setCh(CH.find(c=>c.read[m[1]]).no); route={view:'read',arg:m[1]}; vRead(m[1]); if(m[2]){curSub=m[1]+'-'+m[2]; const el=document.getElementById(curSub); if(el) el.scrollIntoView();} else $('#main').scrollTop=0; }
   else if((m=h.match(/^c(\d+)$/))){ setCh(+m[1]); route={view:'chome'}; vHome(); $('#main').scrollTop=0; }
   else if(h==='search'){ if(!C) setCh(CH[0].no); route={view:h,arg:null}; vSearch(); if(search.keep) scrollTop(search.top); else { scrollTop(0); $('#crumb').scrollIntoView(); } search.keep=false; }
@@ -553,7 +555,7 @@ function go(){
     const v=h; route={view:v,arg:null}; $('#main').scrollTop=0;
     ({figs:vFigs,life:vLife,tool:vSorters,practice:vPractice,cards:vCards,weak:vWeak})[v](); }
   else { if(!C) setCh(CH[0].no); route={view:'home',arg:null}; vPortal(); $('#main').scrollTop=0; }
-  renderMap(); renderCrumb(); sideDefault();
+  renderMap(); renderCrumb();
 }
 window.addEventListener('hashchange',go); go();
 

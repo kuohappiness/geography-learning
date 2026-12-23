@@ -39,10 +39,12 @@ function vFigs(){
 }
 /* ---------- 觀念拆解：一步一步把因果連起來 ---------- */
 const chainState={};
+/* 做完的步驟寫成一個完整句子（data/steps.js）；還沒寫句子的課就把題目和答案都列出來 */
+function linkText(x,l){ return l?l.replace(/\*(.+?)\*/,'<b>$1</b>'):`${x[0]} <b>${x[1][x[2]]}</b>。${x[3]}`; }
 function chainBox(c,id){ return `<div class="chainb" data-chain="${id}"></div>`; }
 function bindChain(c,id){ const el=document.querySelector(`[data-chain="${id}"]`); if(!el) return; const st=chainState[id]=chainState[id]||{i:0,fb:'',no:[]};
   const s=c.s[st.i];
-  el.innerHTML=`<h3>觀念拆解：${c.t}</h3><div class="links">${c.s.slice(0,st.i).map(x=>`<div class="link"><b>${x[1][x[2]]}</b><small>${x[3]}</small></div><div class="arrow">↓ 所以</div>`).join('')}
+  el.innerHTML=`<h3>觀念拆解：${c.t}</h3><div class="links">${c.s.slice(0,st.i).map((x,k)=>`<div class="link">${linkText(x,(STEPTXT[id]||[])[k])}</div><div class="arrow" aria-hidden="true">↓</div>`).join('')}
    ${s?`<div class="ask"><b>${s[0]}</b><div class="cl2">${s[1].map((o,i)=>`<button class="opt" data-o="${i}" ${st.no.includes(i)?'disabled':''}><span>${o}</span></button>`).join('')}</div>${st.fb?`<div class="cluefb">${st.fb}</div>`:''}</div>`:`<div class="take">${c.end}</div><div class="figstep" style="padding:0"><div class="row"><button class="ghost small" data-re>重新拆一次</button></div></div>`}</div>`;
   el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{ if(+b.dataset.o===s[2]){st.i++;st.fb='';st.no=[];} else {st.no.push(+b.dataset.o);st.fb='不是這個。'+s[3];} bindChain(c,id); });
   const r=el.querySelector('[data-re]'); if(r) r.onclick=()=>{delete chainState[id];bindChain(c,id);};

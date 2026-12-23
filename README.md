@@ -11,6 +11,7 @@
 | `data/3aN.js` | 三上 6 課，格式同二下，排在二下之後載入。實驗在 `js/labs3a.js`（要排在 `js/labs2a.js` 之後），自繪圖在 `js/qpics3a.js`，圖用 `tools/crop3a.py` 裁 |
 | `data/3bN.js` | 三下 2 課，格式同二下，排在二下之後載入。實驗在 `js/labs3b.js`，自繪圖在 `js/qpics3b.js`，圖用 `tools/crop3b.py` 裁 |
 | `js/`、`css/` | 互動程式與樣式（`js/google.js` 是網站版的 Google 登入） |
+| `data/steps.js` | 觀念拆解做完每一步後顯示的句子，新增課程要一起補（`tools/check.js` 會檢查） |
 | `js/search.js` | 關鍵字搜尋，索引自動從各課資料產生，新增課程不用改 |
 | `img/` | 課本圖片 |
 | `tools/check.js` | 檢查題目資料：`node tools/check.js` |
