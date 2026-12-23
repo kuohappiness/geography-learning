@@ -17,4 +17,6 @@
 | `tools/build-site.py` | 產生網站版：`python3 tools/build-site.py <空資料夾>`，內容放在 `gh-pages` 分支 |
 | `firestore-geo.rules` | 要加進 Firestore 的一段規則。Firebase 專案和番茄園、歷史 APP 共用，只能加這一段，不要整份覆蓋 |
 
+claude.ai 版一個頁面最多 512 個檔案，發布前先用 `tools/build-artifact.py <空資料夾>` 把 data/、js/ 各合併成一個檔。
+
 課文內容與課本圖片出自翰林出版社國中《社會》課本（一上、一下、二上、二下、三上、三下地理），著作權屬於翰林出版社及原作者，僅供學生個人學習複習使用，請勿轉載、下載散布或作商業用途。
