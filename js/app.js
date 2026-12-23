@@ -28,7 +28,7 @@ const $ = s=>document.querySelector(s);
 let route = {view:'home',arg:null}; let curSub=null;
 function renderMap(){
   const tot = Object.values(mistakes).reduce((a,b)=>a+b,0);
-  let h=`<div class="brand"><a href="#home" style="padding:0;color:inherit">地理學習</a><small>國中社會・地理</small></div>${VOLS.map(v=>`<div class="voltab"><b>${v[1]}</b><div class="chtabs">${inVol(v[0]).map(c=>`<a href="#c${c.no}" class="${c===C&&route.view!=='home'?'on':''}" title="${c.title}">${lab(c)}</a>`).join('')}</div></div>`).join('')}`;
+  let h=`<div class="brand"><a href="#home" style="padding:0;color:inherit">地理學習</a><small>國中社會・地理</small></div><a href="#search" class="slink ${route.view==='search'?'on':''}">🔎 搜尋關鍵字</a>${VOLS.map(v=>`<div class="voltab"><b>${v[1]}</b><div class="chtabs">${inVol(v[0]).map(c=>`<a href="#c${c.no}" class="${c===C&&route.view!=='home'?'on':''}" title="${c.title}">${lab(c)}</a>`).join('')}</div></div>`).join('')}`;
   const wn=Object.keys(wrong).length, dn=CH.reduce((a,c)=>a+c.practice.filter(p=>review[p.id]&&review[p.id].due<=Date.now()).length,0);
   h+=`<h4>課文地圖</h4><a href="#c${C.no}" class="sec ${route.view==='chome'?'on':''}">${chName(C)}　${C.title}</a>`;
   MAP.forEach(s=>{
@@ -45,6 +45,7 @@ function renderMap(){
 }
 function renderCrumb(){
   if(mix&&route.view==='practice'){ $('#crumb').innerHTML=`<span>你現在在</span><span>考前總複習</span><span class="sep">›</span><b>跨課混合複習</b>`; return; }
+  if(route.view==='search'){ $('#crumb').innerHTML='<span>你現在在</span><b>搜尋</b>'; return; }
   if(['bank','wrong','mix','mixdone','exam'].includes(route.view)){ $('#crumb').innerHTML=`<span>你現在在</span><span>考前總複習</span><span class="sep">›</span><b>${{bank:'題庫總覽',wrong:'錯題本',mix:'跨課混合複習',mixdone:'混合複習結果',exam:'模擬段考'}[route.view]}</b>`; return; }
   const parts=route.view==='home'?['全部章節']:[`${chName(C)} ${C.title}`];
   if(route.view==='read'){ const s=MAP.find(x=>x.id===route.arg); parts.push(s.title); if(curSub) parts.push(s.subs.find(x=>x[0]===curSub)[1]); }
@@ -66,7 +67,7 @@ function sideChecks(){
   return `<div class="checks"><div class="lbl">這一節的學習 check</div><ul>${s.checks.map(c=>`<li>${c}</li>`).join('')}</ul></div>`;
 }
 function sideDefault(){
-  const hints = {home:'先看這一章要回答的問題；左邊的課文地圖會一直告訴你現在在哪裡。',read:'點課文中有底線的<span class="term" style="cursor:default">專有名詞</span>，這裡會出現定義和「容易跟誰搞混」。',
+  const hints = {search:'點搜尋結果會直接跳到那一段課文、那張圖或那一題。看完按瀏覽器的「上一頁」，會回到剛才的結果。',home:'先看這一章要回答的問題；左邊的課文地圖會一直告訴你現在在哪裡。',read:'點課文中有底線的<span class="term" style="cursor:default">專有名詞</span>，這裡會出現定義和「容易跟誰搞混」。',
     figs:'讀圖四步：<b>看</b>（找到重點位置）→ <b>比</b>（哪裡不一樣）→ <b>因</b>（為什麼）→ <b>用</b>（代表什麼）。題目要你「在圖上找」時，直接點圖。',life:'先用自己的經驗猜，再看課本概念怎麼解釋。標「課外補充」的例子不在課本裡。',tool:'自己動手改條件，看結果怎麼變。先猜，再操作，最後看說明。',chome:'這一章要回答的問題列在中間，點一題就跳到對應的課文。',practice:'先點題目的紅框字，選項才會出現。文章裡的顏色是幫你標好的線索；同一個概念答對越多次，提示會越少。答錯會出現提示和二選一線索題。',
     cards:'每張卡片最後有快問快答，答錯會記到「我的弱點」。',weak:'錯越多次的概念排在越上面，點「重練」回到對應的課文或比較卡。',
     bank:'每一課的題目數、做過幾題、錯過幾題都在表格裡。顏色越綠代表做得越多。',wrong:'答錯過的題目都會留在這裡，就算之後答對了也不會刪掉，兩年後總複習可以再拿出來練。',mix:'選幾課、選題目來源，app 會把題目打散混在一起出，像會考一樣不知道下一題考哪一課。',mixdone:'錯的題目已經記到錯題本，隔天會出現在「今天要複習」。',exam:'模擬段考沒有顏色提示和線索題，和真正的段考一樣。可以用上方的題號格子跳題，交卷後才看答案和錯因分析。'};
@@ -544,6 +545,7 @@ function go(){
   let m; curSub=null; if(window._io) window._io.disconnect();
   if((m=h.match(/^read-(s\w+)(?:-(\d))?$/))&&CH.some(c=>c.read[m[1]])){ setCh(CH.find(c=>c.read[m[1]]).no); route={view:'read',arg:m[1]}; vRead(m[1]); if(m[2]){curSub=m[1]+'-'+m[2]; const el=document.getElementById(curSub); if(el) el.scrollIntoView();} else $('#main').scrollTop=0; }
   else if((m=h.match(/^c(\d+)$/))){ setCh(+m[1]); route={view:'chome'}; vHome(); $('#main').scrollTop=0; }
+  else if(h==='search'){ if(!C) setCh(CH[0].no); route={view:h,arg:null}; vSearch(); if(search.keep) scrollTop(search.top); else { scrollTop(0); $('#crumb').scrollIntoView(); } search.keep=false; }
   else if(['bank','wrong','mix','mixdone','exam'].includes(h)){ if(!C) setCh(CH[0].no); route={view:h,arg:null}; $('#main').scrollTop=0; ({bank:vBank,wrong:vWrong,mix:vMix,mixdone:vMixDone,exam:vExam})[h](); }
   else if(['figs','life','tool','practice','cards','weak'].includes(h)){
     if(!C) setCh(CH[0].no);

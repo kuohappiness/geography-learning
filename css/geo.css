@@ -97,3 +97,12 @@ body.gated{overflow:hidden}
 
 @media (max-width:640px){.lab .seg{flex-wrap:wrap}.lab .seg button{white-space:nowrap;flex:1 1 auto}}
 .voltab .chtabs>*{white-space:nowrap;padding-left:2px;padding-right:2px;min-width:0}
+
+/* 關鍵字搜尋（js/search.js） */
+.map a.slink{border:1.5px solid var(--line);border-radius:10px;margin:12px 8px 2px;padding:8px 12px;color:var(--muted);font-size:14px}.map a.slink.on{color:var(--ink);border-color:var(--accent)}
+.sbox input{font:inherit;font-size:18px;width:100%;box-sizing:border-box;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);margin:14px 0 12px}.sbox input:focus{outline:0;border-color:var(--accent)}
+.sgrp{margin-top:22px}.sgrp h2{font-size:18px;margin-bottom:8px}.sgrp h2 small{color:var(--muted);font-weight:400}
+.shits{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}.shits a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}.shits a:hover{border-color:var(--accent)}
+.shits b,.shits span.stx,.shits span.swh{display:block}.stx{font-size:14px;line-height:1.6;overflow-wrap:anywhere}.stx i{font-style:normal;color:var(--muted)}.swh{font-size:12px;color:var(--muted);margin-top:4px}
+#sres mark{background:var(--hl);color:inherit;border-radius:3px}
+.fig,.lab{scroll-margin-top:70px}.sfound{animation:sfound 2.4s ease-out}@keyframes sfound{0%,50%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 3px transparent}}
